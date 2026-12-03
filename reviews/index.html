@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>엔클렉스 시험 후기 모아보기 | 귀로 듣는 엔클렉스 노트</title>
+  <meta name="description" content="직장 병행, 첫 응시, 재응시, 시험 당일. 나와 비슷한 상황의 수험생 후기를 상황별로 골라 읽어 보세요. 공개에 동의받은 준비 과정과 공부법만 익명으로 정리했어요.">
+  <link rel="canonical" href="https://rnworld.kr/reviews/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rnworld.kr/reviews/">
+  <meta property="og:title" content="엔클렉스 시험 후기 모아보기">
+  <meta property="og:description" content="나와 비슷한 상황의 수험생 후기를 상황별로 골라 읽어 보세요.">
+  <meta property="og:image" content="https://rnworld.kr/og_v2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="귀로 듣는 엔클렉스 노트">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#00529B">
+  <!-- 방문 통계 1: Umami -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="da424e0e-cb8e-4b82-b3e0-ac208da6cc70" data-domains="rnworld.kr" data-do-not-track="true"></script>
+  <!-- 방문 통계 2: 구글 애널리틱스(GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8B6P4M1SQ8"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8B6P4M1SQ8');</script>
+  <style>
+    :root {
+      --brand: #00529B;
+      --brand-dark: #003B71;
+      --brand-soft: #EDF4FC;
+      --brand-line: #C5DCF5;
+      --paper: #F5F7FA;
+      --card: #FFFFFF;
+      --ink: #1A202C;
+      --muted: #4A5568;
+      --line: #E2E8F0;
+      --memo-bg: #FEF3C7;
+      --memo-line: #B45309;
+      --radius: 8px;
+      --base-size: 16px;
+      --edge: #64748B;
+      color-scheme: light;
+    }
+
+    html[data-size="sm"] { --base-size: 15px; }
+    html[data-size="md"] { --base-size: 16px; }
+    html[data-size="lg"] { --base-size: 18px; }
+
+    * { box-sizing: border-box; }
+    html { font-size: var(--base-size); scroll-behavior: smooth; scroll-padding-top: 96px; }
+    @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+    :focus-visible { outline: 3px solid #003B71; outline-offset: 2px; }
+    .topbar :focus-visible { outline-color: #FFFFFF; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── 윗줄 (메인·퀴즈와 같은 모양) ── */
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--brand); color: #FFFFFF; box-shadow: 0 2px 6px rgba(0,59,113,.18); }
+    .topbar-inner { max-width: 960px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .logo { font-weight: 800; font-size: 1.05rem; color: #FFFFFF; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+    .logo:hover { text-decoration: none; opacity: .92; }
+    .logo-badge { background: #FFD400; color: #16150F; border: 1px solid #FFD400; padding: 2px 7px; border-radius: 4px; font-size: .72rem; font-weight: 700; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: .9rem; }
+    .nav-links a { color: #FFFFFF; font-weight: 600; padding: 4px 2px; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-links a[aria-current="page"] { box-shadow: inset 0 -3px 0 #FFD400; }
+    .size-ctrl { display: inline-flex; background: rgba(0,0,0,.2); border-radius: 6px; padding: 2px; gap: 2px; }
+    .size-ctrl button { border: 0; background: transparent; color: rgba(255,255,255,.85); font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 4px; cursor: pointer; min-height: 44px; }
+    .size-ctrl button[aria-pressed="true"] { background: #FFFFFF; color: var(--brand-dark); }
+    .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.35); border-radius: 6px; background: rgba(0,0,0,.18); color: #FFFFFF; cursor: pointer; padding: 0; }
+    .menu-btn svg { width: 22px; height: 22px; }
+    .menu-btn .x { display: none; }
+    .topbar.open .menu-btn .x { display: block; }
+    .topbar.open .menu-btn .bars { display: none; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 28px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,.04); }
+
+    .hero { border-top: 4px solid var(--brand); display: flex; flex-direction: column; gap: 14px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid var(--brand-line); border-radius: 6px; padding: 4px 10px; font-size: .8rem; font-weight: 700; }
+    h1 { font-size: 1.6rem; line-height: 1.3; letter-spacing: -.02em; margin: 0; }
+    h2 { font-size: 1.15rem; line-height: 1.35; margin: 0; }
+    p { margin: 0; }
+
+    /* ── 편집 원칙 한 줄 ── */
+    .rule { background: var(--memo-bg); border: 1px solid var(--memo-line); border-left: 5px solid var(--memo-line); border-radius: 6px; padding: 12px 14px; font-size: .94rem; font-weight: 600; color: #3F2D06; }
+
+    /* ── 상황별 고르기 ── */
+    .sec-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    .sec-sub { font-size: .9rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--edge); border-radius: 999px; background: var(--card); color: var(--ink); font-size: .92rem; font-weight: 700; cursor: pointer; }
+    .chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .count { margin-top: 10px; font-size: .88rem; color: var(--muted); }
+
+    /* ── 후기 카드 ── */
+    .list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .rv { display: block; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--radius); padding: 16px 18px; color: inherit; }
+    .rv:hover { text-decoration: none; border-color: var(--brand-line); border-left-color: var(--brand-dark); box-shadow: 0 2px 8px rgba(15,23,42,.07); }
+    .rv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .rv-tag { font-size: .76rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); border: 1px solid var(--brand-line); border-radius: 4px; padding: 2px 8px; }
+    .rv-date { font-size: .8rem; color: var(--muted); margin-left: auto; }
+    .rv-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; color: var(--brand-dark); }
+    .rv-sum { margin-top: 6px; font-size: .94rem; color: var(--muted); }
+    .rv-go { margin-top: 10px; font-size: .84rem; font-weight: 700; color: var(--brand); }
+
+    .empty { background: var(--card); border: 1px dashed var(--edge); border-radius: var(--radius); padding: 28px 20px; text-align: center; color: var(--muted); font-size: .95rem; display: flex; flex-direction: column; gap: 8px; }
+    .empty b { color: var(--ink); font-size: 1rem; }
+
+    /* ── 아래 안내 박스 ── */
+    .next { border-top: 4px solid #FFD400; display: flex; flex-direction: column; gap: 14px; }
+    .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .next-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; background: var(--paper); }
+    .next-box b { font-size: 1rem; }
+    .next-box span { font-size: .9rem; color: var(--muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border-radius: 6px; font-weight: 700; font-size: .95rem; margin-top: 4px; }
+    .btn-primary { background: var(--brand); color: #FFFFFF; border: 1px solid var(--brand); }
+    .btn-primary:hover { background: var(--brand-dark); text-decoration: none; }
+    .btn-outline { background: #FFFFFF; color: var(--brand-dark); border: 1.5px solid var(--brand); }
+    .btn-outline:hover { background: var(--brand-soft); text-decoration: none; }
+
+    footer { border-top: 1px solid var(--line); background: var(--card); }
+    .footer-inner { max-width: 960px; margin: 0 auto; padding: 22px 16px 40px; display: flex; flex-direction: column; gap: 6px; font-size: .86rem; color: var(--muted); }
+    .footer-inner strong { color: var(--ink); }
+
+    @media (max-width: 768px) {
+      .topbar { position: static; }
+      html { scroll-padding-top: 0; }
+      .menu-btn { display: inline-flex; }
+      .size-ctrl { display: none; order: 4; width: 100%; margin-top: 6px; justify-content: stretch; }
+      .topbar.open .size-ctrl { display: inline-flex; }
+      .size-ctrl button { flex: 1; }
+      .size-label { display: none; order: 3; width: 100%; margin-top: 8px; font-size: .78rem; font-weight: 700; opacity: .85; }
+      .topbar.open .size-label { display: block; }
+      .nav-links { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.25); font-size: .84rem; }
+      .topbar.open .nav-links { display: flex; }
+      .nav-links a { padding: 10px 6px; border-radius: 6px; }
+      .nav-links a:hover { background: var(--brand-dark); text-decoration: none; }
+      .card { padding: 18px; }
+      h1 { font-size: 1.35rem; }
+      .next-grid { grid-template-columns: 1fr; }
+      .rv-date { margin-left: 0; width: 100%; }
+    }
+    @media (min-width: 769px) {
+      .size-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="/">
+        <span>RNWorld</span>
+        <span class="logo-badge">학습 노트</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="/quiz/">무료 퀴즈</a>
+        <a href="/notes/">요약노트</a>
+        <a href="/reviews/" aria-current="page">시험 후기</a>
+        <a href="https://blog.naver.com/nclexnote" target="_blank" rel="noopener noreferrer">블로그</a>
+      </nav>
+      <span class="size-label" aria-hidden="true">글자 크기</span>
+      <div class="size-ctrl" role="group" aria-label="글자 크기 조절">
+        <button type="button" data-size="sm" aria-pressed="false">작게</button>
+        <button type="button" data-size="md" aria-pressed="true">보통</button>
+        <button type="button" data-size="lg" aria-pressed="false">크게</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
+        <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero" aria-labelledby="hero-title">
+      <div class="meta-row">
+        <span class="pill">익명 정리</span>
+        <span class="pill">상황별로 골라 읽기</span>
+      </div>
+      <h1 id="hero-title">시험 후기 모아보기</h1>
+      <p>나와 비슷한 상황의 수험생이 어떻게 준비했는지 한눈에 찾아보세요. 카드를 누르면 블로그 글이 새 창으로 열려요.</p>
+      <p class="rule">실제 시험 문항과 보기는 싣지 않으며, 공개 동의를 받은 준비 과정·공부법·시험 당일 경험만 익명으로 정리합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="filter-title">
+      <div class="sec-head">
+        <h2 id="filter-title">상황으로 고르기</h2>
+        <p class="sec-sub">지금 내 상황과 가까운 쪽을 눌러 보세요.</p>
+      </div>
+      <ul class="chips" id="chips" role="group" aria-label="상황별 고르기"></ul>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" style="margin:0 0 12px">후기 목록 <span style="font-weight:600;font-size:.88rem;color:var(--muted)">· 최신순</span></h2>
+      <ul class="list" id="list"></ul>
+      <div class="empty" id="empty" hidden>
+        <b>아직 올라온 후기가 없어요</b>
+        <span>후기를 나눠 주실 분은 아래 공부방으로 말씀해 주세요. 공개에 동의해 주신 내용만 익명으로 정리해요.</span>
+      </div>
+    </section>
+
+    <section class="card next" aria-labelledby="next-title">
+      <h2 id="next-title">후기를 읽었다면, 이렇게 이어서</h2>
+      <div class="next-grid">
+        <div class="next-box">
+          <b>과목별 요약노트</b>
+          <span>후기에 나온 개념을 한 장 요약으로 바로 확인해요.</span>
+          <a class="btn btn-outline" href="/notes/" id="toNotes">요약노트 보러 가기 →</a>
+        </div>
+        <div class="next-box">
+          <b>무료 연습문제</b>
+          <span>바로 풀고 한국어 해설로 이해해요. 영어로 풀어요.</span>
+          <a class="btn btn-primary" href="/quiz/" id="toQuiz">연습문제 풀러 가기 →</a>
+        </div>
+      </div>
+      <p class="sec-sub">읽고도 헷갈리면 <a href="https://open.kakao.com/o/gJbIrbXi" target="_blank" rel="noopener noreferrer">무료 카카오톡 공부방</a>에서 물어보세요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>귀로 듣는 엔클렉스 노트 · RNWorld</strong>
+      <span>후기는 본인의 공개 동의를 받아 익명으로 정리했고, 실제 시험 문항·보기는 담지 않아요.</span>
+      <span>본 사이트는 NCSBN·Pearson VUE 및 특정 문제은행 업체와 무관한 개인 학습 사이트입니다.</span>
+      <span>개인의 경험담이라 사람마다 다를 수 있어요. 서류와 규정은 바뀔 수 있으니 실제 진행 전 공식 기관 사이트에서 최신 내용을 확인해 주세요.</span>
+    </div>
+  </footer>
+
+  <!-- 후기 목록은 이 파일에 있어요. 새 후기는 reviews.js만 고치면 돼요 -->
+  <script src="reviews.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ── 글자 크기 (메인·퀴즈와 같은 값을 함께 써요) ── */
+      var root = document.documentElement;
+      var sizeBtns = document.querySelectorAll(".size-ctrl button");
+      var savedSize = null;
+      try { savedSize = localStorage.getItem("rnw_size"); } catch (e) {}
+      if (savedSize && ["sm", "md", "lg"].indexOf(savedSize) >= 0) {
+        root.setAttribute("data-size", savedSize);
+        Array.prototype.forEach.call(sizeBtns, function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.size === savedSize));
+        });
+      }
+      Array.prototype.forEach.call(sizeBtns, function (btn) {
+        btn.addEventListener("click", function () {
+          var s = btn.dataset.size;
+          root.setAttribute("data-size", s);
+          try { localStorage.setItem("rnw_size", s); } catch (e) {}
+          Array.prototype.forEach.call(sizeBtns, function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+        });
+      });
+
+      /* ── 휴대폰 메뉴 ── */
+      var topbar = document.querySelector(".topbar");
+      var menuBtn = document.getElementById("menuBtn");
+      if (menuBtn && topbar) {
+        menuBtn.addEventListener("click", function () {
+          var open = topbar.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+          menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+        });
+        document.getElementById("navLinks").addEventListener("click", function (e) {
+          if (e.target.closest("a")) {
+            topbar.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "메뉴 열기");
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && topbar.classList.contains("open")) {
+            topbar.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "메뉴 열기");
+            menuBtn.focus();
+          }
+        });
+      }
+
+      /* ── 누름 세기 (Umami + 구글 애널리틱스) ── */
+      function tk(name) {
+        try { if (window.umami && umami.track) umami.track(name); } catch (e) {}
+        try { if (window.gtag) gtag("event", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[href]");
+        if (!a) return;
+        if (a.classList.contains("rv")) tk("review_click");
+        else if (a.href.indexOf("open.kakao.com") >= 0) tk("kakao_click");
+        else if (a.getAttribute("href") === "/notes/") tk("reviews_to_notes");
+        else if (a.getAttribute("href") === "/quiz/") tk("reviews_to_quiz");
+        else if (a.href.indexOf("blog.naver.com") >= 0) tk("blog_click");
+      });
+
+      /* ── 후기 목록 그리기 ── */
+      var FILTERS = ["전체", "직장 병행", "첫 응시", "재응시", "시험 당일"];
+      var data = Array.isArray(window.REVIEWS) ? window.REVIEWS.slice() : [];
+      var current = "전체";
+
+      var listEl = document.getElementById("list");
+      var emptyEl = document.getElementById("empty");
+      var countEl = document.getElementById("count");
+      var chipsEl = document.getElementById("chips");
+
+      // 최신순 (날짜가 큰 것부터)
+      data.sort(function (a, b) {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      });
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function fmtDate(d) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+        return m ? (m[1] + "." + m[2] + "." + m[3]) : esc(d);
+      }
+
+      function countOf(name) {
+        if (name === "전체") return data.length;
+        return data.filter(function (r) {
+          return (r.tags || []).indexOf(name) >= 0;
+        }).length;
+      }
+
+      function drawChips() {
+        chipsEl.innerHTML = FILTERS.map(function (name) {
+          return '<li><button type="button" class="chip" data-f="' + esc(name) + '" aria-pressed="' +
+            (name === current) + '">' + esc(name) + ' <span style="font-weight:600;opacity:.75">' +
+            countOf(name) + '</span></button></li>';
+        }).join("");
+      }
+
+      function drawList() {
+        var rows = current === "전체" ? data : data.filter(function (r) {
+          return (r.tags || []).indexOf(current) >= 0;
+        });
+
+        countEl.textContent = data.length === 0
+          ? "후기를 모으고 있어요."
+          : (current === "전체"
+              ? "모두 " + rows.length + "개"
+              : current + " · " + rows.length + "개");
+
+        listEl.innerHTML = rows.map(function (r) {
+          var tags = (r.tags || []).map(function (t) {
+            return '<span class="rv-tag">' + esc(t) + "</span>";
+          }).join("");
+          return '<li><a class="rv" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="rv-top">' + tags + '<span class="rv-date">' + fmtDate(r.date) + "</span></span>" +
+            '<span class="rv-title">' + esc(r.title) + "</span>" +
+            (r.summary ? '<span class="rv-sum">' + esc(r.summary) + "</span>" : "") +
+            '<span class="rv-go">블로그에서 읽기 ↗</span>' +
+            "</a></li>";
+        }).join("");
+
+        var none = rows.length === 0;
+        listEl.hidden = none;
+        emptyEl.hidden = !none;
+        if (none && data.length > 0) {
+          emptyEl.querySelector("b").textContent = "이 상황의 후기는 아직 없어요";
+        }
+      }
+
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-f]");
+        if (!btn) return;
+        current = btn.dataset.f;
+        Array.prototype.forEach.call(chipsEl.querySelectorAll(".chip"), function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        drawList();
+        tk("review_filter");
+      });
+
+      drawChips();
+      drawList();
+    })();
+  </script>
+</body>
+</html>
