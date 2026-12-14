@@ -560,7 +560,40 @@
     }
     .footer-inner strong { color: var(--ink); }
 
+    /* 상단 띠의 「문제 풀기」 — 채널 노란색으로 눈에 띄게 */
+    .top-quiz {
+      background: #FFD400;
+      color: #16150F;
+      border-radius: 6px;
+      padding: 8px 12px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .top-quiz:hover { background: #FFE34D; text-decoration: none; }
+    .cta-note { margin: 2px 0 0; color: var(--muted); font-size: 0.88rem; }
+    /* 아래 고정 단추: 휴대폰에서 조금 내려가면 나타나요 */
+    .quiz-dock {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 90;
+      display: none;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(245, 247, 250, 0.96);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -2px 10px rgba(0, 59, 113, 0.10);
+    }
+    .quiz-dock .btn { width: 100%; }
+
     @media (max-width: 768px) {
+      .quiz-dock:not([hidden]) { display: block; }
+      body.dock-on { padding-bottom: 76px; }
+      .top-quiz { margin-left: auto; order: 2; }
+      .menu-btn { order: 3; }
       /* 휴대폰에서는 상단 바를 고정하지 않아요 — 화면을 계속 차지해서요 */
       .topbar { position: static; }
       html { scroll-padding-top: 0; }
@@ -620,8 +653,7 @@
         <a href="/quiz/">무료 퀴즈</a>
         <a href="https://blog.naver.com/nclexnote" target="_blank" rel="noopener noreferrer">요약·서류</a>
         <a href="https://www.youtube.com/@%EA%B7%80%EB%A1%9C%EB%93%A3%EB%8A%94%EC%97%94%ED%81%B4%EB%A0%89%EC%8A%A4" target="_blank" rel="noopener noreferrer">오디오</a>
-        <!-- 아래 #kakao-openchat 부분을 실제 카카오톡 오픈채팅 주소로 바꾸세요 -->
-        <a href="#kakao-openchat">공부방</a>
+        <a href="https://open.kakao.com/o/gJbIrbXi" target="_blank" rel="noopener noreferrer">공부방</a>
       </nav>
       <span class="size-label" aria-hidden="true">글자 크기</span>
       <div class="size-ctrl" role="group" aria-label="글자 크기 조절">
@@ -629,6 +661,7 @@
         <button type="button" data-size="md" aria-pressed="true">보통</button>
         <button type="button" data-size="lg" aria-pressed="false">크게</button>
       </div>
+      <a class="top-quiz" href="/quiz/">문제 풀기 →</a>
       <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">
         <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
@@ -645,12 +678,13 @@
       <h1 id="hero-title">귀로 듣는 엔클렉스 노트</h1>
       <p>
         출퇴근길엔 귀로 듣고, 쉬는 시간엔 한 문제.<br>
-        영어로 풀고 한국어로 이해하며, 응시 서류는 공식 안내와 확인일을 보며 한 단계씩 준비할 수 있어요.
+        영어로 풀고, 한국어 해설로 이해해요.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/quiz/">무료 연습문제 풀기 →</a>
         <a class="btn btn-outline" href="https://blog.naver.com/nclexnote" target="_blank" rel="noopener noreferrer">블로그 요약·서류 보기 ↗</a>
       </div>
+      <p class="cta-note">과목별로 골라 풀고, 한국어 해설과 1초 암기까지.</p>
     </section>
 
     <section class="card" aria-labelledby="sample-title">
@@ -784,6 +818,10 @@
     </section>
   </main>
 
+  <div class="quiz-dock" id="quizDock" hidden>
+    <a class="btn btn-primary" href="/quiz/">무료 연습문제 풀기 →</a>
+  </div>
+
   <footer>
     <div class="footer-inner">
       <strong>귀로 듣는 엔클렉스 노트 · RNWorld</strong>
@@ -848,6 +886,27 @@
         else if (a.href.indexOf("youtube.com") >= 0) tk("youtube_click");
         else if (a.getAttribute("href") === "/quiz/") tk("home_to_quiz");
       });
+
+      // 아래 고정 단추: 첫 화면을 조금 지나면 나타나고, 바닥 가까이에서 사라져요
+      const dock = document.getElementById("quizDock");
+      if (dock) {
+        const updateDock = function () {
+          const y = window.scrollY || window.pageYOffset || 0;
+          const rest = document.body.scrollHeight - (y + window.innerHeight);
+          let show = y > 420 && rest > 260;
+          // 해설 안의 「이런 문제 더 풀기」가 보일 때는 가리지 않아요
+          const exp = document.getElementById("expBox");
+          if (show && exp && !exp.hidden) {
+            const r = exp.getBoundingClientRect();
+            if (r.top < window.innerHeight - 40 && r.bottom > 0) show = false;
+          }
+          dock.hidden = !show;
+          document.body.classList.toggle("dock-on", show);
+        };
+        window.addEventListener("scroll", updateDock, { passive: true });
+        window.addEventListener("resize", updateDock);
+        updateDock();
+      }
 
       // 휴대폰 메뉴 열고 닫기
       const topbar = document.querySelector(".topbar");
