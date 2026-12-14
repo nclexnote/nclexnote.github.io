@@ -122,6 +122,13 @@ footer details[open]>summary::before{content:"\25BE "}
 footer .moreb{display:flex;flex-direction:column;gap:6px;padding:2px 0 8px}
 @media (prefers-reduced-motion: reduce){.bar i{transition:none}}
 .systems{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sys{background:var(--card);border:1.5px solid var(--edge);border-radius:10px;padding:8px 9px;text-align:left;display:flex;flex-direction:column;gap:1px;min-height:52px;word-break:keep-all}.sys b{font-size:.86rem;line-height:1.3}.sys span{font-size:.76rem;color:var(--muted)}.sys.done{border-color:var(--good)}.sys:disabled{cursor:default;background:var(--paper);border-color:var(--line)}.sys:disabled b{color:var(--muted);font-weight:600}.hh{margin:4px 0 0}
+.opt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.opt .seq{margin-left:auto;align-self:center;flex:none;min-width:30px;height:30px;border-radius:999px;background:var(--blue);color:var(--on-blue);font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.howto{margin:0;font-size:.95rem;color:var(--muted)}
+.howto b{color:var(--ink)}
+.pickbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pickbar .note{flex:1;min-width:120px}
+.rule{font-size:.88rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -230,9 +237,15 @@ function tk(n){ try{ if(window.umami&&umami.track) umami.track(n); }catch(e){} t
 function clean(s){
   const o={ans:{},star:{},ord:{},fs:18,lang:"ko"}; if(!s||typeof s!=="object"||Array.isArray(s)) return o;
   const obj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+  // 보기 차례(ord)는 보기 수만큼의 순열, 답은 유형에 따라 숫자 하나 또는 숫자 배열
+  const perm=(a,L)=>Array.isArray(a)&&a.length===L&&a.every(v=>Number.isInteger(v)&&v>=0&&v<L)&&new Set(a).size===L;
+  const pick=(a,L,max)=>Array.isArray(a)&&a.length>=1&&a.length<=max&&a.every(v=>Number.isInteger(v)&&v>=0&&v<L)&&new Set(a).size===a.length;
   if(s.ver===undefined||s.ver===D.VER){
-    if(obj(s.ans)) for(const n in s.ans) if(byNo[n]&&[0,1,2,3].includes(s.ans[n])) o.ans[n]=s.ans[n];
-    if(obj(s.ord)) for(const n in s.ord){ const a=s.ord[n]; if(byNo[n]&&Array.isArray(a)&&a.length===4&&[0,1,2,3].every(v=>a.includes(v))) o.ord[n]=a.slice(); }
+    if(obj(s.ans)) for(const n in s.ans){ const x=byNo[n]; if(!x) continue; const L=x.o.length, v=s.ans[n];
+      if(x.k==="ord"){ if(perm(v,L)) o.ans[n]=v.slice(); }
+      else if(x.k){ if(pick(v,L,L)) o.ans[n]=v.slice(); }
+      else if(Number.isInteger(v)&&v>=0&&v<L) o.ans[n]=v; }
+    if(obj(s.ord)) for(const n in s.ord){ const x=byNo[n]; if(x&&perm(s.ord[n],x.o.length)) o.ord[n]=s.ord[n].slice(); }
   }
   if(obj(s.star)) for(const n in s.star) if(byNo[n]&&s.star[n]===true) o.star[n]=true;
   if([16,18,21].includes(s.fs)) o.fs=s.fs; if(s.lang==="en") o.lang="en";
@@ -244,9 +257,28 @@ const save=()=>{ st.ver=D.VER; try{localStorage.setItem(KEY,JSON.stringify(st));
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // run.re: 다시 풀기 중에 새로 고른 답. 예전 답은 새로 고를 때까지 그대로 남아요
 let run={list:[],i:0,label:"",setNo:0,re:null};
-const isDone=n=>st.ans[n]!==undefined, isOk=n=>st.ans[n]===byNo[n].a;
+// 유형: 없으면 한 개 고르기 · "sata" 여러 개 · "selectn" 정해진 개수 · "ord" 순서 놓기
+const eqSet=(u,v)=>u.length===v.length&&u.slice().sort().join()===v.slice().sort().join();
+function okOf(x,a){ if(a===undefined) return false;
+  if(x.k==="ord") return Array.isArray(a)&&a.join()===x.a.join();
+  if(x.k) return Array.isArray(a)&&eqSet(a,x.a);
+  return a===x.a; }
+// 부분 점수: 여러 개 고르기 = 고른 정답 −고른 오답(0점 아래 없음) · 정해진 개수 = 맞게 고른 것마다 1점
+function scoreOf(x,a){ if(!x.k||x.k==="ord"||!Array.isArray(a)) return null;
+  const g=a.filter(i=>x.a.includes(i)).length, b=a.length-g;
+  return {got:x.k==="sata"?Math.max(0,g-b):g, max:x.a.length, g:g, b:b}; }
+function ansText(x){ const o=x.o;
+  if(x.k==="ord") return x.a.map((i,p)=>`${p+1}) ${o[i]}`).join(" → ");
+  if(x.k) return x.a.map(i=>o[i]).join(" · ");
+  return o[x.a]; }
+const isDone=n=>st.ans[n]!==undefined, isOk=n=>okOf(byNo[n],st.ans[n]);
+// 아직 채점하지 않고 눌러 둔 보기(이 화면에서만 기억해요 · 저장하지 않아요)
+let picks={};
 const rAns=n=>run.re?run.re[n]:st.ans[n], rDone=n=>rAns(n)!==undefined;
-function order(n){ if(!st.ord[n]){const a=[0,1,2,3]; for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} st.ord[n]=a; save();} return st.ord[n]; }
+function order(n){ const L=byNo[n].o.length;
+  if(!st.ord[n]||st.ord[n].length!==L){ const a=[]; for(let i=0;i<L;i++) a.push(i);
+    for(let i=L-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} st.ord[n]=a; save(); }
+  return st.ord[n]; }
 function show(v,keep){ ["home","play","result"].forEach(id=>$(id).hidden=id!==v); document.querySelector("header").hidden=v==="play"; $("dock").hidden=v!=="play"; if(!keep) window.scrollTo(0,0); }
 function links(x){ return (x.s?`<a href="${S+x.s}">1분 영상으로 보기</a>`:`1분 영상은 곧 공개돼요`)+(x.b?` · <a href="${B+x.b[0]}">블로그 글: ${esc(x.b[1])}</a>`:""); }
 // 휴대폰 뒤로가기: 풀기·결과 화면에서 누르면 페이지를 떠나지 않고 처음 화면으로
@@ -275,42 +307,100 @@ function renderSys(){ $("systems").innerHTML=SYS.map(name=>{ const l=sysList(nam
   if(!l.length) return `<button type="button" class="sys" disabled><b>${esc(name)}</b><span>준비 중</span></button>`;
   return `<button type="button" class="sys ${d===l.length?"done":""}" data-sys="${esc(name)}"><b>${esc(name)}</b><span>${d===0?`${l.length}문항`:d<l.length?`${d} / ${l.length} 풀었어요`:`정답 ${r} / ${l.length} · 다시`}</span></button>`; }).join("");
   document.querySelectorAll("[data-sys]").forEach(b=>b.onclick=()=>startSys(b.dataset.sys)); }
-function startSys(name){ const list=sysList(name), again=list.every(isDone);
+function startSys(name){ const list=sysList(name), again=list.every(isDone); picks={};
   tk("subject_start"); if(again){ list.forEach(n=>{delete st.ord[n];}); save(); }
   run={list:list.slice(),i:again?0:Math.max(0,list.findIndex(n=>!isDone(n))),label:name+(again?" · 다시 풀기":""),setNo:0,re:again?{}:null}; enter(); play(); }
-function startSet(s){ const list=SETS[s], again=list.every(isDone);
+function startSet(s){ const list=SETS[s], again=list.every(isDone); picks={};
   if(again||!list.some(isDone)) tk("quiz_start");
   if(again){ list.forEach(n=>{delete st.ord[n];}); save(); }
   run={list:list.slice(),i:again?0:Math.max(0,list.findIndex(n=>!isDone(n))),label:`묶음 ${s}`+(again?" · 다시 풀기":""),setNo:s,re:again?{}:null}; enter(); play(); }
-function startReview(nos,label){ tk("retry_wrong"); nos.forEach(n=>{delete st.ord[n];}); save(); run={list:nos.slice(),i:0,label:label,setNo:0,re:{}}; enter(); play(); }
+function startReview(nos,label){ tk("retry_wrong"); picks={}; nos.forEach(n=>{delete st.ord[n];}); save(); run={list:nos.slice(),i:0,label:label,setNo:0,re:{}}; enter(); play(); }
 // 한 문제만 풀기(#q011 처럼 주소로 들어올 때): 정답·해설을 가린 채 그 문제 하나만
-function startOne(n){ if(!byNo[n]) return false; run={list:[n],i:0,label:"",setNo:0,re:{},one:true}; play(); return true; }
+function startOne(n){ if(!byNo[n]) return false; picks={}; run={list:[n],i:0,label:"",setNo:0,re:{},one:true}; play(); return true; }
 function play(keep){
-  const n=run.list[run.i], x=byNo[n], a=rAns(n), done=a!==undefined, ok=done&&a===x.a, en=st.lang==="en", ord=order(n);
+  const n=run.list[run.i], x=byNo[n], a=rAns(n), done=a!==undefined, ok=done&&okOf(x,a), en=st.lang==="en", ord=order(n);
+  const k=x.k||"", opts=en?x.eo:x.o, L=x.o.length, cnt=k?x.a.length:0, p=picks[n]||(picks[n]=[]);
+  const ready=!k?false:(k==="ord"?p.length===L:(k==="selectn"?p.length===cnt:p.length>=1));
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===st.lang));
   $("pos").textContent=run.one?"한 문제 풀기":`${run.label} · ${run.i+1} / ${run.list.length}`; $("posBar").style.width=(run.list.filter(rDone).length/run.list.length*100)+"%";
   let h=`<article class="q"><div class="qh"><span class="num">#${x.no}</span><span class="sub">${esc(x.sub)}</span><span>${esc(x.t)}</span>`+
     `<button type="button" class="star" id="starBtn" aria-pressed="${!!st.star[n]}">★ 헷갈려요</button></div>`+
-    `<p class="stem" id="stem" tabindex="-1"${en?' lang="en"':''}>${esc(en?x.eq:x.q)}</p><div class="opts">`;
-  ord.forEach((oi,k)=>{ let c="opt", mk=""; if(done&&oi===x.a){c+=" right"; mk=`<em class="mk ok">정답</em>`;} else if(done&&oi===a){c+=" wrong"; mk=`<em class="mk no">내가 고른 답</em>`;}
-    h+=`<button type="button" class="${c}" data-i="${oi}" ${done?"disabled":""}><b>${k+1}</b><span>${mk}<span${en?' lang="en"':''}>${esc(en?x.eo[oi]:x.o[oi])}</span>`+
-       (done&&x.n[oi]?`<small>${esc(x.n[oi])}</small>`:"")+`</span></button>`; });
-  h+=`</div><div id="live" role="status" aria-live="polite">`;
-  if(done) h+=`<div class="exp"><span class="v ${ok?"ok":"no"}">${ok?"맞았어요.":`아쉬워요. 정답은 ${ord.indexOf(x.a)+1}번이에요.`}</span><span><b>왜?</b> ${esc(x.why)}</span>`+
-    `<span class="memo">1초 암기: ${esc(x.m)}</span><span>${links(x)}</span></div>`;
+    `<p class="stem" id="stem" tabindex="-1"${en?' lang="en"':''}>${esc(en?x.eq:x.q)}</p>`;
+  if(k==="sata") h+=`<p class="howto">맞는 것을 <b>모두</b> 고른 뒤 「채점하기」를 눌러요.</p>`;
+  else if(k==="selectn") h+=`<p class="howto"><b>${cnt}개</b>를 고른 뒤 「채점하기」를 눌러요.</p>`;
+  else if(k==="ord") h+=`<p class="howto">알맞은 <b>차례대로</b> 눌러요. 누른 차례가 번호로 붙어요.</p>`;
+  h+=`<div class="opts">`;
+  ord.forEach((oi,j)=>{ let c="opt", mk="", seq="", pr="";
+    if(done){
+      if(k==="ord"){ const cp=x.a.indexOf(oi), up=a.indexOf(oi); c+=(cp===up?" right":" wrong");
+        mk=`<em class="mk ok">정답 ${cp+1}번째</em>`+(up!==cp?`<em class="mk no">내가 놓은 자리 ${up+1}번째</em>`:""); }
+      else if(k){ const isA=x.a.includes(oi), isP=a.includes(oi);
+        if(isA){ c+=" right"; mk=`<em class="mk ok">정답${isP?" · 골랐어요":""}</em>`; }
+        else if(isP){ c+=" wrong"; mk=`<em class="mk no">내가 고른 답</em>`; } }
+      else { if(oi===x.a){c+=" right"; mk=`<em class="mk ok">정답</em>`;} else if(oi===a){c+=" wrong"; mk=`<em class="mk no">내가 고른 답</em>`;} }
+    } else if(k){ const sel=p.indexOf(oi); pr=` aria-pressed="${sel>=0}"`;
+      if(sel>=0){ c+=" pick"; if(k==="ord") seq=`<span class="seq">${sel+1}</span>`; } }
+    h+=`<button type="button" class="${c}" data-i="${oi}"${pr} ${done?"disabled":""}><b>${j+1}</b><span>${mk}<span${en?' lang="en"':''}>${esc(opts[oi])}</span>`+
+       (done&&x.n&&x.n[oi]?`<small>${esc(x.n[oi])}</small>`:"")+`</span>${seq}</button>`; });
+  h+=`</div>`;
+  if(k&&!done){
+    const lbl=k==="ord"?`${p.length} / ${L} 놓았어요`:(k==="selectn"?`${p.length} / ${cnt} 골랐어요`:`${p.length}개 골랐어요`);
+    h+=`<div class="pickbar"><span class="note" id="pickNote" role="status" aria-live="polite">${lbl} — 아래 「채점하기」를 눌러요</span>`+
+       (p.length?`<button type="button" class="link" id="clearPick">지우고 다시</button>`:"")+`</div>`;
+  }
+  h+=`<div id="live" role="status" aria-live="polite">`;
+  if(done){
+    const sc=scoreOf(x,a);
+    let head=ok?"맞았어요.":(sc&&sc.got>0?"부분 점수예요.":"아쉬워요."), tail="";
+    if(!ok){ if(k==="ord") tail=` 정답 순서는 ${x.a.map(i=>ord.indexOf(i)+1).join(" → ")}번이에요.`;
+      else if(k) tail=` 정답은 ${x.a.map(i=>ord.indexOf(i)+1).sort((u,v)=>u-v).join("·")}번이에요.`;
+      else tail=` 정답은 ${ord.indexOf(x.a)+1}번이에요.`; }
+    h+=`<div class="exp"><span class="v ${ok?"ok":"no"}">${head}${tail}</span>`+
+      (sc?`<span><b>채점</b> ${sc.max}점 중 ${sc.got}점 — 고른 정답 ${sc.g}개${k==="sata"?` · 고른 오답 ${sc.b}개`:""}</span>`+
+         `<span class="rule">${k==="sata"?"여러 개 고르기는 고른 정답 1점, 고른 오답 −1점으로 세고 0점 아래로는 내려가지 않아요.":"정해진 개수 고르기는 맞게 고른 것마다 1점이고, 오답을 골라도 깎지 않아요."}</span>`:"")+
+      (k==="ord"?`<span class="rule">순서 정하기는 학습용 자체 채점이에요 — 전부 맞아야 맞은 것으로 세요.</span>`:"")+
+      `<span><b>왜?</b> ${esc(x.why)}</span>`+
+      (x.tr?`<span class="rule">자주 틀리는 함정: ${esc(x.tr)}</span>`:"")+
+      `<span class="memo">1초 암기: ${esc(x.m)}</span><span>${links(x)}</span></div>`;
+  }
   $("card").innerHTML=h+`</div></article>`;
-  const last=!run.list.some((m,k)=>k>run.i&&!rDone(m)), nb=$("nextBtn"); nb.disabled=!done; nb.textContent=!done?"보기를 골라 주세요":(run.one?"전체 문제 풀기":(last?"결과 보기":"다음 문제"));
+  const last=!run.list.some((m,j)=>j>run.i&&!rDone(m)), nb=$("nextBtn");
+  if(k&&!done){ nb.dataset.mode="grade"; nb.disabled=!ready;
+    nb.textContent=ready?"채점하기":(k==="sata"?"맞는 것을 모두 고르세요":(k==="selectn"?`${cnt}개를 고르세요`:"차례대로 눌러 주세요")); }
+  else { nb.dataset.mode="next"; nb.disabled=!done;
+    nb.textContent=!done?"보기를 골라 주세요":(run.one?"전체 문제 풀기":(last?"결과 보기":"다음 문제")); }
   $("starBtn").onclick=e=>{ if(st.star[n]) delete st.star[n]; else st.star[n]=true; save(); e.currentTarget.setAttribute("aria-pressed",!!st.star[n]); };
+  if($("clearPick")) $("clearPick").onclick=()=>{ picks[n]=[]; play(true); };
   show("play",keep);
   if(!keep){ try{$("stem").focus({preventScroll:true});}catch(e){} }
 }
-$("card").addEventListener("click",e=>{const o=e.target.closest(".opt"); if(o&&!o.disabled){ const n=run.list[run.i], v=+o.dataset.i; if(run.re) run.re[n]=v; st.ans[n]=v; save(); play(true); const ex=document.querySelector(".exp"); if(ex&&ex.scrollIntoView) ex.scrollIntoView({block:"nearest"});}});
-$("nextBtn").onclick=()=>{ if(run.one){ leave(); return; } const j=run.list.findIndex((n,k)=>k>run.i&&!rDone(n)); if(j>=0){run.i=j; play();} else { if(run.setNo) tk("quiz_complete"); setResult(); } };
+// 새 유형은 「채점하기」를 눌러야 답으로 저장돼요
+function grade(n){ const x=byNo[n], p=(picks[n]||[]).slice();
+  if(x.k==="ord"){ if(p.length!==x.o.length) return; }
+  else if(x.k==="selectn"){ if(p.length!==x.a.length) return; }
+  else if(!p.length) return;
+  const v=x.k==="ord"?p:p.slice().sort((u,w)=>u-w);
+  if(run.re) run.re[n]=v; st.ans[n]=v; save(); play(true);
+  const ex=document.querySelector(".exp"); if(ex&&ex.scrollIntoView) ex.scrollIntoView({block:"nearest"}); }
+$("card").addEventListener("click",e=>{const o=e.target.closest(".opt"); if(!o||o.disabled) return;
+  const n=run.list[run.i], x=byNo[n], v=+o.dataset.i, k=x.k||"";
+  if(!k){ if(run.re) run.re[n]=v; st.ans[n]=v; save(); play(true);
+    const ex=document.querySelector(".exp"); if(ex&&ex.scrollIntoView) ex.scrollIntoView({block:"nearest"}); return; }
+  const p=picks[n]||(picks[n]=[]), at=p.indexOf(v);
+  if(at>=0) p.splice(at,1);
+  else{ const cap=k==="selectn"?x.a.length:x.o.length;
+    if(p.length>=cap){ const nt=$("pickNote");
+      if(nt) nt.textContent=k==="selectn"?`${cap}개까지만 고를 수 있어요. 바꾸려면 고른 것을 한 번 더 눌러 빼요.`:"더 고를 수 없어요.";
+      return; }
+    p.push(v); }
+  play(true); });
+$("nextBtn").onclick=()=>{ if($("nextBtn").dataset.mode==="grade"){ grade(run.list[run.i]); return; }
+  if(run.one){ leave(); return; } const j=run.list.findIndex((n,k)=>k>run.i&&!rDone(n)); if(j>=0){run.i=j; play();} else { if(run.setNo) tk("quiz_complete"); setResult(); } };
 $("homeBtn").onclick=leave;
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{st.lang=b.dataset.lang; save(); play(true);});
 // 결과의 "다시 볼 문제": 누르면 정답과 해설이 펼쳐져요
 function reviewRows(nos){ return nos.map(n=>{const x=byNo[n]; return `<details class="rv"><summary><span class="num">#${x.no}</span> ${esc(x.t)}${isDone(n)&&!isOk(n)?" · 틀림":""}${st.star[n]?" · ★":""}</summary>`+
-  `<div class="rvb"><span><b>정답</b> ${esc(x.o[x.a])}</span><span><b>왜?</b> ${esc(x.why)}</span><span class="memo">1초 암기: ${esc(x.m)}</span><span>${links(x)}</span>`+
+  `<div class="rvb"><span><b>정답</b> ${esc(ansText(x))}</span><span><b>왜?</b> ${esc(x.why)}</span><span class="memo">1초 암기: ${esc(x.m)}</span><span>${links(x)}</span>`+
   (st.star[n]?`<button type="button" class="link" data-unstar="${n}">★ 이제 알겠어요 — 표시 빼기</button>`:"")+`</div></details>`;}).join(""); }
 let lastRes=null;
 $("result").addEventListener("click",e=>{const b=e.target.closest("[data-unstar]"); if(b){ delete st.star[b.dataset.unstar]; save(); if(lastRes) lastRes(true); }});
@@ -319,6 +409,7 @@ function setResult(keep){
   const list=run.list, r=list.filter(isOk).length, again=list.filter(n=>!isOk(n)||st.star[n]);
   const next=Object.keys(SETS).map(Number).find(s=>SETS[s].some(n=>!isDone(n))), all=Q.every(x=>isDone(x.no));
   $("result").innerHTML=`<div class="box"><span class="note">${esc(run.label)} 결과</span><p class="score">${list.length}문항 중 ${r}개</p>`+
+    `<span class="note">막히는 문제는 <a href="https://open.kakao.com/o/gJbIrbXi">카카오톡 공부방</a>에서 같이 봐요.</span>`+
     (again.length?`<b>다시 볼 문제 ${again.length}개</b><span class="note">문제를 누르면 정답과 해설이 펼쳐져요.</span>${reviewRows(again)}`:`<span>모두 맞았어요. 헷갈린 문제도 없어요.</span>`)+`</div>`+
     (next?`<button type="button" class="big" id="rNext">다음 5문항 — 묶음 ${next}</button>`:(all?`<button type="button" class="big" id="rFinal">전체 결과 보기</button>`:""))+
     (again.length?`<button type="button" class="big alt" id="rAgain">틀린 것·★ 다시 풀기</button>`:"")+
@@ -333,6 +424,7 @@ function final(keep){
   const r=Q.filter(x=>isOk(x.no)).length, again=Q.map(x=>x.no).filter(n=>!isOk(n)||st.star[n]);
   $("result").innerHTML=`<div class="box"><span class="note">전체 결과</span><p class="score">${Q.length}문항 중 ${r}개</p>`+
     `<span class="note">복습용 점수예요. 합격 가능성을 뜻하지 않아요.</span>`+
+    `<span class="note">막히는 문제는 <a href="https://open.kakao.com/o/gJbIrbXi">카카오톡 공부방</a>에서 같이 봐요.</span>`+
     (again.length?`<b>다시 볼 문제 ${again.length}개</b><span class="note">문제를 누르면 정답과 해설이 펼쳐져요.</span>${reviewRows(again)}`:`<span>${Q.length}문항을 모두 맞았어요.</span>`)+`</div>`+
     (again.length?`<button type="button" class="big" id="rAgain">틀린 것·★ 다시 풀기</button>`:"")+
     `<button type="button" class="big alt" id="rHome">처음으로</button>`;
@@ -358,7 +450,7 @@ $("resetBtn").onclick=()=>{ const b=$("resetBtn"), m=$("resetMsg");
   else{ rz=Date.now(); b.textContent="한 번 더 누르면 지워요"; m.textContent="푼 답과 ★ 표시가 모두 지워지고 되돌릴 수 없어요.";
     setTimeout(()=>{ if(rz&&Date.now()-rz>=6000){ rz=0; b.textContent="푼 기록 지우기"; m.textContent=""; } },6200); } };
 document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest("a[href]"); if(!a) return;
-  if(a.href.indexOf(B)===0) tk("blog_click");
+  if(a.href.indexOf("blog.naver.com/nclexnote")>=0) tk("blog_click");
   else if(a.href.indexOf("open.kakao.com")>=0) tk("kakao_click");
   else if(a.href.indexOf("youtube.com")>=0) tk("youtube_click"); });
 home();
