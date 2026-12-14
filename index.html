@@ -640,7 +640,47 @@
       .hero h1 { font-size: 1.45rem; }
       .nav-links { gap: 10px; font-size: 0.84rem; }
     }
-  </style>
+  
+    /* 어두운 모드 — 휴대폰·컴퓨터가 어두운 모드일 때만 (퀴즈 페이지와 같은 색) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --brand: #93C5FD;
+        --brand-dark: #BFDBFE;
+        --brand-soft: #1E3A5F;
+        --brand-line: #2C4F7C;
+        --paper: #0F172A;
+        --card: #1E293B;
+        --ink: #E8EDF5;
+        --muted: #AAB8C9;
+        --line: #334155;
+        --edge: #94A3B8;
+        --ok: #86EFAC;
+        --ok-bg: #13301F;
+        --ok-line: #2F6B45;
+        --no: #FCA5A5;
+        --no-bg: #3B1D1D;
+        --no-line: #7F3B3B;
+        --memo-bg: #3A2F10;
+        --memo-line: #F59E0B;
+        color-scheme: dark;
+      }
+      :focus-visible { outline-color: #BFDBFE; }
+      .topbar { background: #10427A; }
+      .size-ctrl button[aria-pressed="true"] { background: #E8EDF5; color: #10427A; }
+      .btn-primary { color: #0F172A; }
+      .btn-outline { background: var(--card); }
+      .lang-seg button[aria-pressed="true"] { color: #0F172A; }
+      .opt { background: var(--card); }
+      .opt.is-ok .opt-num { color: #0F172A; }
+      .opt.is-no .opt-num { color: #0F172A; }
+      .mini-card { background: var(--card); }
+      details.faq-item { background: var(--card); }
+      footer { background: var(--card); }
+      @media (max-width: 768px) {
+        .nav-links a:hover { background: #0B2F57; }
+      }
+    }
+</style>
 </head>
 <body>
   <header class="topbar">
